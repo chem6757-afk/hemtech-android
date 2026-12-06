@@ -8,12 +8,14 @@ import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderF
 class HemTechApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        val app = FirebaseApp.initializeApp(this)
-        if (app != null || FirebaseApp.getApps(this).isNotEmpty()) {
-            val appCheck = FirebaseAppCheck.getInstance()
-            appCheck.installAppCheckProviderFactory(
-                PlayIntegrityAppCheckProviderFactory.getInstance()
-            )
+        runCatching {
+            val app = FirebaseApp.initializeApp(this)
+            if (app != null || FirebaseApp.getApps(this).isNotEmpty()) {
+                val appCheck = FirebaseAppCheck.getInstance()
+                appCheck.installAppCheckProviderFactory(
+                    PlayIntegrityAppCheckProviderFactory.getInstance()
+                )
+            }
         }
     }
 }
