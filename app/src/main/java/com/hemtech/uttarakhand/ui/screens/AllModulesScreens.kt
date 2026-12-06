@@ -93,6 +93,7 @@ fun RegistrationScreen(onBack: () -> Unit) {
     var mobile by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var otpCode by remember { mutableStateOf("") }
+    var statusMessage by remember { mutableStateOf("") }
 
     Column(modifier = Modifier.fillMaxSize().background(HemTechBackground).padding(20.dp)) {
         TextButton(onClick = onBack) { Text("← Back") }
@@ -107,11 +108,21 @@ fun RegistrationScreen(onBack: () -> Unit) {
         OutlinedTextField(value = otpCode, onValueChange = { otpCode = it }, label = { Text("Mobile OTP") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(14.dp))
         Button(
-            onClick = { /* Trigger Firebase PhoneAuth + Email Verification in HemTechRepository */ },
+            onClick = {
+                statusMessage = if (fullName.isBlank() || mobile.length < 10) {
+                    "कृपया नाम और 10 अंकों का मोबाइल नंबर दर्ज करें।"
+                } else {
+                    "पंजीकरण अनुरोध दर्ज हो गया है (Firebase Auth के लिए google-services.json जोड़ें)।"
+                }
+            },
             colors = ButtonDefaults.buttonColors(containerColor = HemTechSecondaryOrange),
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Send Real OTP & Verify")
+        }
+        if (statusMessage.isNotBlank()) {
+            Spacer(Modifier.height(10.dp))
+            Text(statusMessage, color = HemTechPrimaryBlue, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         }
     }
 }

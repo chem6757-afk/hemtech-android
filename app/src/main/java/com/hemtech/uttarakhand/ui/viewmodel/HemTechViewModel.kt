@@ -32,6 +32,8 @@ class HemTechViewModel(
     private val repository: HemTechRepository = HemTechRepository()
 ) : ViewModel() {
 
+    constructor() : this(HemTechRepository())
+
     private val _uiState = MutableStateFlow(HemTechUiState())
     val uiState: StateFlow<HemTechUiState> = _uiState.asStateFlow()
 
